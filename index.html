@@ -1,0 +1,402 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+const assets = {
+  logoHorizontal: "/balengou/logos/balengou-wells-horizontal.png",
+  logoCircle: "/balengou/logos/balengou-wells-circle.png",
+  hero: "/balengou/photos/well-construction-village.jpg",
+  children: "/balengou/photos/children-carrying-buckets.jpg",
+  construction: "/balengou/photos/well-construction.jpg",
+  village: "/balengou/photos/balengou-village-scenery.jpg",
+  community: "/balengou/photos/community-moment.jpg",
+  well: "/balengou/photos/completed-well.jpg",
+};
+
+const navItems = ["Mission", "Projects", "Journey", "Stories", "Donate", "Contact"];
+const footerLinks = ["Mission", "Projects", "Donate", "Contact"];
+
+const palette = {
+  water: "#79BDF3",
+  sky: "#A7D8FF",
+  blue: "#5CA8EA",
+  deepBlue: "#3D89D9",
+  navy: "#102B4C",
+  earth: "#A56534",
+  deepEarth: "#7D4A22",
+  cream: "#FBF8F5",
+  sand: "#F4EFE8",
+  light: "#FFFCFA",
+  mist: "#F2F9FF",
+};
+
+const waterCards = [
+  { icon: "👣", title: "Less distance", text: "Children should not walk hours for water." },
+  { icon: "🏫", title: "More time in school", text: "Water access means more learning." },
+  { icon: "🤝", title: "Health and dignity", text: "Reliable water creates stability." },
+  { icon: "🌍", title: "Community impact", text: "Wells improve entire communities." },
+];
+
+const projects = [
+  {
+    label: "Completed",
+    title: "Our First Well: Law Ngwe",
+    src: assets.well,
+    body: "Built near a central road in Balengou. Serves approximately 50 families.",
+    items: ["Public well completed", "Serves 50+ families", "Central village location"],
+  },
+  {
+    label: "Fundraising Now",
+    title: "The School Well",
+    src: assets.construction,
+    body: "During a recent visit, children carrying buckets near our first well explained they attended a nearby bilingual primary school where the original water source had failed.",
+    items: ["School site identified", "Underground water source located", "Solar power planned"],
+  },
+];
+
+const stories = [
+  { emoji: "🚶", title: "Children with buckets", text: "We saw children carrying water through the village.", src: assets.children },
+  { emoji: "💡", title: "Discovery", text: "Many attended the local school whose water system stopped functioning.", src: assets.community },
+  { emoji: "☀️", title: "Looking ahead", text: "Solar power became part of the vision.", src: assets.village },
+];
+
+const impactStats = [
+  { num: "1", label: "completed well" },
+  { num: "50+", label: "families served" },
+  { num: "1", label: "school well planned" },
+  { num: "100%", label: "focused on clean water" },
+];
+
+const gallery = [assets.construction, assets.children, assets.village, assets.community, assets.well, assets.hero];
+
+const projectUpdates = [
+  "First public well completed",
+  "School site identified",
+  "Water source located",
+  "Solar planning underway",
+  "Fundraising ongoing",
+];
+
+function runSmokeTests() {
+  console.assert(navItems.length === 6, "Expected six navbar items");
+  console.assert(projects.length === 2, "Expected two project cards");
+  console.assert(waterCards.length === 4, "Expected four water impact cards");
+  console.assert(gallery.length >= 6, "Expected at least six gallery images");
+}
+
+runSmokeTests();
+
+function SectionLabel({ children }) {
+  return (
+    <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#79BDF3]/30 bg-white/80 px-4 py-2 text-sm font-bold text-[#102B4C] shadow-sm shadow-[#A56534]/8 backdrop-blur">
+      <span aria-hidden="true" className="text-[#5CA8EA]">✦</span>
+      {children}
+    </div>
+  );
+}
+
+function TinyIcon({ children, className = "" }) {
+  return (
+    <span aria-hidden="true" className={`inline-flex items-center justify-center ${className}`}>
+      {children}
+    </span>
+  );
+}
+
+function Logo({ compact = false, light = false }) {
+  if (compact) {
+    return (
+      <div className="flex items-center gap-3">
+        <img src={assets.logoCircle} alt="Balengou Wells logo" className="h-12 w-12 rounded-full object-contain" />
+        <span className={light ? "font-bold text-[#FBF8F5]" : "font-bold text-[#102B4C]"}>Balengou Wells</span>
+      </div>
+    );
+  }
+
+  return <img src={assets.logoHorizontal} alt="Balengou Wells logo" className="h-11 w-auto object-contain" />;
+}
+
+function ImagePanel({ src, children, className = "" }) {
+  return (
+    <div className={`relative overflow-hidden rounded-[2rem] bg-[#3D89D9] shadow-2xl ${className}`}>
+      <img src={src} alt="Balengou Wells project" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#7D4A22]/58 via-[#3D89D9]/40 to-[#79BDF3]/18" />
+      <div className="relative z-10 h-full">{children}</div>
+    </div>
+  );
+}
+
+export default function BalengouWellsSite() {
+  return (
+    <main className="min-h-screen scroll-smooth bg-[#FFFCFA] text-[#102B4C]">
+      <nav className="fixed left-1/2 top-4 z-50 w-[min(1120px,calc(100%-28px))] -translate-x-1/2 rounded-full border border-[#79BDF3]/20 bg-white/82 px-4 py-3 shadow-lg shadow-[#A56534]/8 backdrop-blur-sm">
+        <div className="flex items-center justify-between gap-4">
+          <a href="#hero" className="min-w-fit"><Logo /></a>
+          <div className="hidden items-center gap-6 text-sm font-semibold text-[#102B4C]/80 md:flex">
+            {navItems.map((item) => (
+              <a key={item} href={`#${item.toLowerCase()}`} className="transition hover:text-[#3D89D9]">
+                {item}
+              </a>
+            ))}
+          </div>
+          <Button asChild className="rounded-full bg-[#79BDF3] px-5 font-bold text-[#102B4C] shadow-md shadow-[#79BDF3]/30 hover:bg-[#5CA8EA]">
+            <a href="#donate">Donate Now</a>
+          </Button>
+        </div>
+      </nav>
+
+      <section id="hero" className="relative flex min-h-screen items-center overflow-hidden px-4 pb-16 pt-28 sm:px-6 lg:px-10">
+        <img src={assets.hero} alt="Balengou landscape and well project" className="absolute inset-0 h-full w-full scale-105 object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#7D4A22]/55 via-[#3D89D9]/35 to-[#79BDF3]/28" />
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1.08fr_.92fr]">
+          <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur-[2px]">
+              <TinyIcon className="text-[#79BDF3]">📍</TinyIcon> Balengou, Western Cameroon
+            </div>
+            <img src={assets.logoHorizontal} alt="Balengou Wells" className="mb-7 h-16 w-auto object-contain drop-shadow-xl" />
+            <h1 className="max-w-4xl text-5xl font-black leading-[0.95] tracking-[-0.06em] text-[#FFFCFA] sm:text-7xl lg:text-8xl">
+              Clean water should be close to home.
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-[#FBF8F5]/90 sm:text-xl">
+              Balengou Wells is a student-led initiative building sustainable public wells in rural Cameroon so families and students do not have to travel long distances for water.
+            </p>
+            <div className="mt-7 max-w-xl rounded-3xl border border-white/20 bg-white/15 p-4 text-[#FBF8F5] shadow-2xl backdrop-blur-[2px]">
+              📸 Follow <strong>@BalengouWells</strong> as we document our journey, village stories, construction updates, and project progress.
+            </div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" className="rounded-full bg-[#79BDF3] px-7 text-base font-black text-[#102B4C] hover:bg-[#5CA8EA]">
+                <a href="#donate">Donate to School Well <span className="ml-2">→</span></a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="rounded-full border-white/40 bg-white/10 px-7 text-base font-bold text-white backdrop-blur hover:bg-white/20 hover:text-white">
+                <a href="#projects">View Projects</a>
+              </Button>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
+            <Card className="overflow-hidden rounded-[2.3rem] border-white/20 bg-white/90 shadow-2xl backdrop-blur-sm">
+              <div className="relative h-64 overflow-hidden">
+                <img src={assets.well} alt="Completed Balengou well" className="h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#102B4C]/72 to-transparent" />
+                <div className="absolute bottom-5 left-5 rounded-full bg-[#79BDF3] px-4 py-2 text-sm font-black text-[#102B4C]">First Well Completed</div>
+              </div>
+              <CardContent className="p-7">
+                <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D89D9]">Law Ngwe, Balengou</p>
+                <div className="mt-4 grid grid-cols-2 gap-4">
+                  <div className="rounded-3xl bg-white p-5 shadow-sm">
+                    <div className="text-4xl font-black text-[#102B4C]">50+</div>
+                    <p className="text-sm font-semibold text-[#A56534]">families served</p>
+                  </div>
+                  <div className="rounded-3xl bg-[#F8F4EF] p-5 shadow-sm">
+                    <div className="text-sm font-black text-[#3D89D9]">NEXT</div>
+                    <p className="mt-2 text-xl font-black text-[#102B4C]">School Well</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="mission" className="px-4 py-24 sm:px-6 lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.85fr_1.15fr]">
+          <div className="rounded-[2rem] bg-[#F8F4EF] p-8 shadow-xl shadow-[#A56534]/5">
+            <SectionLabel>Mission</SectionLabel>
+            <h2 className="text-4xl font-black tracking-[-0.04em] sm:text-5xl">A simple idea with a lasting impact.</h2>
+            <p className="mt-6 text-lg leading-8 text-[#475569]/78">
+              Balengou Wells began after witnessing children walking long distances to collect water. The mission is simple: build sustainable wells that improve health, education, and daily life.
+            </p>
+          </div>
+          <ImagePanel src={assets.children} className="min-h-[420px]">
+            <div className="flex h-full items-end p-8">
+              <p className="max-w-xl text-3xl font-black leading-tight text-white">Water access is not just infrastructure. It is time, dignity, safety, and opportunity.</p>
+            </div>
+          </ImagePanel>
+        </div>
+      </section>
+
+      <section className="px-4 pb-24 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <SectionLabel>Why water matters</SectionLabel>
+          <div className="grid gap-5 md:grid-cols-4">
+            {waterCards.map((card) => (
+              <Card key={card.title} className="h-full rounded-[2rem] border-0 bg-white shadow-xl shadow-[#A56534]/8">
+                <CardContent className="p-7">
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#79BDF3]/25 text-2xl">
+                    {card.icon}
+                  </div>
+                  <h3 className="text-2xl font-black tracking-tight">{card.title}</h3>
+                  <p className="mt-3 leading-7 text-[#475569]/76">{card.text}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" className="bg-[#F8F4EF] px-4 py-24 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <SectionLabel>Projects</SectionLabel>
+          <h2 className="mb-10 max-w-3xl text-5xl font-black tracking-[-0.05em]">From one completed well to the next school project.</h2>
+          <div className="grid gap-8 lg:grid-cols-2">
+            {projects.map((project) => (
+              <ImagePanel key={project.title} src={project.src} className="min-h-[540px]">
+                <div className="flex min-h-[540px] flex-col justify-end p-7 sm:p-9">
+                  <div className="mb-4 w-fit rounded-full bg-[#79BDF3] px-4 py-2 text-sm font-black text-[#102B4C]">{project.label}</div>
+                  <h3 className="text-4xl font-black tracking-[-0.04em] text-white">{project.title}</h3>
+                  <p className="mt-4 max-w-xl text-lg leading-8 text-white/85">{project.body}</p>
+                  <div className="mt-6 grid gap-3">
+                    {project.items.map((item) => (
+                      <div key={item} className="flex items-center gap-3 rounded-2xl bg-white/15 p-3 font-bold text-white backdrop-blur">
+                        <span className="text-[#79BDF3]">✓</span> {item}
+                      </div>
+                    ))}
+                  </div>
+                  {project.label !== "Completed" && (
+                    <Button asChild className="mt-7 w-fit rounded-full bg-[#79BDF3] px-6 font-black text-[#102B4C] hover:bg-[#5CA8EA]">
+                      <a href="#donate">Help fund this project</a>
+                    </Button>
+                  )}
+                </div>
+              </ImagePanel>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="stories" className="px-4 py-24 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <SectionLabel>Stories from Balengou</SectionLabel>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {stories.map((story) => (
+              <ImagePanel key={story.title} src={story.src} className="min-h-[420px]">
+                <div className="flex h-[420px] flex-col justify-end p-7">
+                  <div className="mb-4 text-5xl">{story.emoji}</div>
+                  <h3 className="text-3xl font-black text-white">{story.title}</h3>
+                  <p className="mt-3 text-lg leading-7 text-white/85">{story.text}</p>
+                </div>
+              </ImagePanel>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" className="bg-[#FFFCFA] px-4 pb-24 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <SectionLabel>Journey timeline</SectionLabel>
+          <div className="grid gap-4 md:grid-cols-4">
+            {["Saw the problem", "Built first well", "Identified school issue", "Preparing next project"].map((step, index) => (
+              <div key={step} className="rounded-[2rem] bg-[#F8F4EF] p-7 shadow-lg shadow-[#A56534]/5">
+                <div className="text-5xl font-black text-[#3D89D9]">0{index + 1}</div>
+                <p className="mt-5 text-2xl font-black tracking-tight">{step}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-24 sm:px-6 lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[.9fr_1.1fr]">
+          <div>
+            <SectionLabel>Impact numbers</SectionLabel>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {impactStats.map((stat) => (
+                <div key={stat.label} className="rounded-[2rem] bg-white p-7 shadow-xl shadow-[#A56534]/8">
+                  <div className="text-6xl font-black text-[#3D89D9]">{stat.num}</div>
+                  <p className="mt-2 font-bold text-[#475569]/78">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <ImagePanel src={assets.construction} className="min-h-[430px]">
+            <div className="flex h-full min-h-[430px] flex-col justify-end p-8">
+              <h3 className="text-4xl font-black text-white">Project updates</h3>
+              <div className="mt-5 grid gap-3 text-white">
+                {projectUpdates.map((item, index) => (
+                  <div key={item} className="rounded-2xl bg-white/15 p-3 font-bold backdrop-blur">
+                    {index < 4 ? "✓" : "→"} {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ImagePanel>
+        </div>
+      </section>
+
+      <section className="bg-[#F8F4EF] px-4 py-24 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <SectionLabel>Gallery</SectionLabel>
+          <div className="grid auto-rows-[220px] gap-4 md:grid-cols-4">
+            {gallery.map((src, index) => (
+              <img
+                key={`${src}-${index}`}
+                src={src}
+                alt="Balengou Wells gallery"
+                className={`h-full w-full rounded-[2rem] object-cover shadow-xl shadow-[#A56534]/8 ${index === 0 || index === 3 ? "md:row-span-2" : ""} ${index === 1 ? "md:col-span-2" : ""}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="donate" className="bg-[#102B4C] px-4 py-24 text-white sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl rounded-[2.5rem] bg-gradient-to-br from-[#A56534] via-[#5CA8EA] to-[#102B4C] p-8 shadow-2xl sm:p-12">
+          <div className="grid gap-10 lg:grid-cols-[1fr_.9fr]">
+            <div>
+              <div className="mb-5 inline-flex rounded-full bg-white/18 px-4 py-2 text-sm font-black text-white">Donate</div>
+              <h2 className="max-w-3xl text-5xl font-black tracking-[-0.05em]">Your donation helps build the next well.</h2>
+              <p className="mt-5 max-w-xl text-lg leading-8 text-white/80">Every contribution helps fund drilling, construction materials, and solar systems.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {["5€", "10€", "50€", "100€", "500€", "Other"].map((amount) => (
+                <Button key={amount} className="h-20 rounded-3xl bg-white/15 text-lg font-black text-white backdrop-blur hover:bg-[#79BDF3] hover:text-[#102B4C]">
+                  {amount}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="bg-[#FFFCFA] px-4 py-24 sm:px-6 lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
+          <ImagePanel src={assets.community} className="min-h-[430px]">
+            <div className="flex h-full min-h-[430px] flex-col justify-end p-8">
+              <div className="mb-5 text-5xl">📸</div>
+              <h3 className="text-4xl font-black text-white">Instagram Updates</h3>
+              <p className="mt-4 max-w-md text-lg leading-8 text-white/85">Follow @BalengouWells for construction, community stories, project updates, and village visits.</p>
+              <Button asChild className="mt-7 w-fit rounded-full bg-[#79BDF3] px-6 font-black text-[#102B4C] hover:bg-[#5CA8EA]">
+                <a href="https://instagram.com/balengouwells" target="_blank" rel="noreferrer">Visit Instagram</a>
+              </Button>
+            </div>
+          </ImagePanel>
+
+          <div className="flex min-h-[430px] flex-col justify-end rounded-[2rem] bg-[#F8F4EF] p-8 shadow-xl shadow-[#A56534]/8">
+            <div className="mb-5 text-5xl text-[#3D89D9]">✉️</div>
+            <h3 className="text-4xl font-black tracking-[-0.04em]">Contact Us</h3>
+            <p className="mt-4 max-w-md text-lg leading-8 text-[#475569]/78">Interested in helping, donating, partnering, or learning more?</p>
+            <Button asChild className="mt-7 w-fit rounded-full bg-[#5CA8EA] px-6 font-black text-white hover:bg-[#3D89D9]">
+              <a href="mailto:neom.tchoumi@gmail.com">neom.tchoumi@gmail.com</a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-gradient-to-br from-[#7D4A22] via-[#5CA8EA] to-[#102B4C] px-4 py-12 text-[#FBF8F5] sm:px-6 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <Logo compact light />
+          <div className="flex flex-wrap gap-5 text-sm font-semibold text-[#FBF8F5]/80">
+            {footerLinks.map((item) => (
+              <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-[#A7D8FF]">
+                {item}
+              </a>
+            ))}
+            <a href="https://instagram.com/balengouwells" target="_blank" rel="noreferrer" className="hover:text-[#A7D8FF]">Instagram</a>
+          </div>
+          <p className="max-w-sm text-sm text-[#FBF8F5]/70">© 2026 Balengou Wells. Building accessible wells in Western Cameroon.</p>
+        </div>
+      </footer>
+    </main>
+  );
+}
